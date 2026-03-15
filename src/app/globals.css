@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0a;
+  --neon-pink: #ff2d6b;
+  --neon-yellow: #f5e642;
+  --grid-color: #1a1a2e;
+  --text: #e0e0e0;
+  --text-dim: #888888;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-yellow: var(--neon-yellow);
+  --color-grid: var(--grid-color);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  --font-headline: var(--font-orbitron);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jetbrains), monospace;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--neon-pink);
+  color: var(--bg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-pink);
+  border-radius: 3px;
+}
+
+/* Neon glow utilities */
+.glow-pink {
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 40px var(--neon-pink), 0 0 80px var(--neon-pink);
+}
+
+.glow-yellow {
+  text-shadow: 0 0 10px var(--neon-yellow), 0 0 40px var(--neon-yellow), 0 0 80px var(--neon-yellow);
+}
+
+.box-glow-pink {
+  box-shadow: 0 0 10px var(--neon-pink), 0 0 40px rgba(255, 45, 107, 0.3);
+}
+
+.box-glow-yellow {
+  box-shadow: 0 0 10px var(--neon-yellow), 0 0 40px rgba(245, 230, 66, 0.3);
+}
